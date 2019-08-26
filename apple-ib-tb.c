@@ -1110,7 +1110,30 @@ static const struct input_device_id appletb_input_devices[] = {
 		.keybit = { [BIT_WORD(BTN_TOUCH)] = BIT_MASK(BTN_TOUCH) },
 		.driver_info = APPLETB_DEVID_TOUCHPAD,
 	},			/* Builtin SPI touchpad device */
+	/* T2 Attached USB devices */
+	{ /* MacbookAir8,1 */
+		.flags = INPUT_DEVICE_ID_MATCH_BUS |
+			INPUT_DEVICE_ID_MATCH_VENDOR |
+			INPUT_DEVICE_ID_MATCH_PRODUCT |
+			INPUT_DEVICE_ID_MATCH_KEYBIT,
+		.bustype = BUS_USB,
+		.vendor = 0x05ac /* USB_VENDOR_ID_APPLE */,
+		.product = 0x027a,
+		.keybit = { [BIT_WORD(KEY_FN)] = BIT_MASK(KEY_FN) },
+		.driver_info = APPLETB_DEVID_KEYBOARD,
+	},			/* T2 USB keyboard device */
 	{
+		.flags = INPUT_DEVICE_ID_MATCH_BUS |
+			INPUT_DEVICE_ID_MATCH_VENDOR |
+			INPUT_DEVICE_ID_MATCH_PRODUCT |
+			INPUT_DEVICE_ID_MATCH_KEYBIT,
+		.bustype = BUS_USB,
+		.vendor = 0x05ac /* USB_VENDOR_ID_APPLE */,
+		.product = 0x027a,
+		.keybit = { [BIT_WORD(BTN_TOUCH)] = BIT_MASK(BTN_TOUCH) },
+		.driver_info = APPLETB_DEVID_TOUCHPAD,
+	},			/* T2 USB touchpad device */
+	{ /* MacbookPro15,2 */
 		.flags = INPUT_DEVICE_ID_MATCH_BUS |
 			INPUT_DEVICE_ID_MATCH_VENDOR |
 			INPUT_DEVICE_ID_MATCH_PRODUCT |
@@ -1120,7 +1143,7 @@ static const struct input_device_id appletb_input_devices[] = {
 		.product = 0x027b,
 		.keybit = { [BIT_WORD(KEY_FN)] = BIT_MASK(KEY_FN) },
 		.driver_info = APPLETB_DEVID_KEYBOARD,
-	},			/* Builtin USB keyboard device */
+	},			/* T2 USB keyboard device */
 	{
 		.flags = INPUT_DEVICE_ID_MATCH_BUS |
 			INPUT_DEVICE_ID_MATCH_VENDOR |
@@ -1131,7 +1154,29 @@ static const struct input_device_id appletb_input_devices[] = {
 		.product = 0x027b,
 		.keybit = { [BIT_WORD(BTN_TOUCH)] = BIT_MASK(BTN_TOUCH) },
 		.driver_info = APPLETB_DEVID_TOUCHPAD,
-	},			/* Builtin USB touchpad device */
+	},			/* T2 USB touchpad device */
+	{ /* MacbookPro15,1 */
+		.flags = INPUT_DEVICE_ID_MATCH_BUS |
+			INPUT_DEVICE_ID_MATCH_VENDOR |
+			INPUT_DEVICE_ID_MATCH_PRODUCT |
+			INPUT_DEVICE_ID_MATCH_KEYBIT,
+		.bustype = BUS_USB,
+		.vendor = 0x05ac /* USB_VENDOR_ID_APPLE */,
+		.product = 0x027c,
+		.keybit = { [BIT_WORD(KEY_FN)] = BIT_MASK(KEY_FN) },
+		.driver_info = APPLETB_DEVID_KEYBOARD,
+	},			/* T2 USB keyboard device */
+	{
+		.flags = INPUT_DEVICE_ID_MATCH_BUS |
+			INPUT_DEVICE_ID_MATCH_VENDOR |
+			INPUT_DEVICE_ID_MATCH_PRODUCT |
+			INPUT_DEVICE_ID_MATCH_KEYBIT,
+		.bustype = BUS_USB,
+		.vendor = 0x05ac /* USB_VENDOR_ID_APPLE */,
+		.product = 0x027c,
+		.keybit = { [BIT_WORD(BTN_TOUCH)] = BIT_MASK(BTN_TOUCH) },
+		.driver_info = APPLETB_DEVID_TOUCHPAD,
+	},			/* T2 USB touchpad device */
 	{ },			/* Terminating zero entry */
 };
 
