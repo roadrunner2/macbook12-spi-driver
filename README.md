@@ -22,12 +22,12 @@ DKMS module (Debian & co):
 --------------------------
 From a checkout of this repo, as root:
 ```
-sudo ./install.sh
+sudo make dkms-install
 sudo reboot
 ```
 This stages a clean copy in `/usr/src/applespi-1.0.0` and runs `dkms install`
 for all four modules; DKMS rebuilds them on future kernel upgrades.
-To remove everything again: `sudo ./uninstall.sh` then reboot.
+To remove everything again: `sudo make dkms-uninstall` then reboot.
 
 Manual equivalent:
 ```

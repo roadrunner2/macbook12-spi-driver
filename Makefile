@@ -63,6 +63,42 @@ test: all
 PKGNAME = applespi
 PKGVER = 1.0.0
 
+# DKMS install/uninstall. DKMS rebuilds the modules on future kernel
+# upgrades (AUTOINSTALL). Reboot after installing: the iBridge stack
+# must not be live-reloaded. The in-tree applespi is archived by DKMS
+# at install time and restored on uninstall.
+DKMS_SRC := /usr/src/$(PKGNAME)-$(PKGVER)
+
+.PHONY: dkms-install dkms-uninstall
+
+dkms-install:
+	@test "$$(id -u)" = 0 || { echo "run as root: sudo make dkms-install"; exit 1; }
+	command -v dkms >/dev/null || { echo "dkms not installed"; exit 1; }
+	rm -rf $(DKMS_SRC)
+	mkdir -p $(DKMS_SRC)
+	tar --exclude=.git --exclude='*.ko' --exclude='*.o' --exclude='*.mod*' \
+	    --exclude='.*.cmd' --exclude='*.tar.gz' --exclude='*.pkg.tar.zst' \
+	    --exclude=Module.symvers --exclude=modules.order \
+	    -cf - . | tar -C $(DKMS_SRC) -xf -
+	@if dkms status -m $(PKGNAME) -v $(PKGVER) 2>/dev/null | grep -q installed; then \
+		dkms remove -m $(PKGNAME) -v $(PKGVER) --all; \
+	fi
+	dkms install -m $(PKGNAME) -v $(PKGVER)
+	@echo "Installed: $$(dkms status -m $(PKGNAME) -v $(PKGVER))"
+	@echo "Reboot now (sudo reboot). After reboot the Touch Bar should light"
+	@echo "and 'lsusb' should show 05ac:8600 (iBridge)."
+
+dkms-uninstall:
+	@test "$$(id -u)" = 0 || { echo "run as root: sudo make dkms-uninstall"; exit 1; }
+	command -v dkms >/dev/null || { echo "dkms not installed"; exit 1; }
+	@if dkms status -m $(PKGNAME) -v $(PKGVER) 2>/dev/null | grep -q installed; then \
+		dkms remove -m $(PKGNAME) -v $(PKGVER) --all; \
+	else \
+		echo "not installed for any kernel; skipping dkms remove"; \
+	fi
+	rm -rf $(DKMS_SRC)
+	@echo "Removed. Reboot (sudo reboot) to unload the modules."
+
 package-pacman: all
 	tar czf $(PKGNAME)-$(PKGVER).tar.gz --exclude-vcs --exclude='*.tar.gz' --exclude='.git' .
 	makepkg --force -s
