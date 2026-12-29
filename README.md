@@ -92,6 +92,8 @@ The touchbar driver provides basic touchbar functionality (enabling the touchbar
 
 The ALS driver exposes the ambient light sensor; if you have the `iio-sensor-proxy` installed then it should be recognized and handled automatically.
 
+Kernel 7.3+ removed `struct acpi_driver` (commit `541b293ab186`), so `apple-ibridge` binds to the ACPI-created `APP7777` platform device via `platform_driver` + `ACPI_COMPANION` on kernels >= 7.3, and to the `acpi_driver` on older kernels. It powers the T1 on via the `SOCW` ACPI method at probe; without it the iBridge never enumerates on USB (`05ac:8600`) and the Touch Bar stays dark.
+
 Upgrading:
 ----------
 The touchbar and ALS drivers used to be in a single module, `appletb`. This has now been split up into 3 modules, `apple_ibridge`, `apple_ib_tb`, and `apple_ib_als`. Generally whereever you were using `appletb` (e.g. in the initrd/dracut/whatever configs) you want to use `apple_ib_tb` now. Also, make sure to remove the old `appletb` module, either by first doing a `sudo dkms remove applespi/1.0.0 --all` before upgrading, or by manually removing the driver (e.g. `sudo find /lib/modules/ -name appletb.ko | xargs rm`).
