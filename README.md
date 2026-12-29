@@ -20,7 +20,16 @@ Lastly, please see the [Keyboard/Touchpad/Touchbar](https://gist.github.com/road
 
 DKMS module (Debian & co):
 --------------------------
-As root, do the following:
+From a checkout of this repo, as root:
+```
+sudo ./install.sh
+sudo reboot
+```
+This stages a clean copy in `/usr/src/applespi-1.0.0` and runs `dkms install`
+for all four modules; DKMS rebuilds them on future kernel upgrades.
+To remove everything again: `sudo ./uninstall.sh` then reboot.
+
+Manual equivalent:
 ```
 echo -e "\n# applespi\napplespi\nspi_pxa2xx_platform\nintel_lpss_pci" >> /etc/initramfs-tools/modules
 
